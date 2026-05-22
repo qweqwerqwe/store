@@ -1,0 +1,30 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+</head>
+<body>
+    <header>
+        <img src="{% static "img/Icon.png" %}" alt="icon">
+        {% if user.is_authenticated %}
+            <p>{{user.last_name}}</p>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+            {% if user.is_staff or user.is_superuser %}
+                <a href="{% url "orders" %}">Посмотреть заказы</a>
+            {% endif %}
+        {% else %}
+            <a href="{% url "login" %}">Войти</a>
+        {% endif %}
+    </header>
+    <section>
+        {% block content %}{% endblock content %}
+    </section>
+</body>
+</html>
